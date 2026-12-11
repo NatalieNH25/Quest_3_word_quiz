@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Quiz</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Word Quiz</h1>
+
+        <h2>Choose the word that matches this definition:</h2>
+
+        <p class="definition">
+            <%= word.definition %>
+        </p>
+
+        <form action="/quiz/" method="POST">
+
+            <input type="hidden" name="word" value="<%= word.word %>">
+
+            <input type="hidden" name="score" value="<%= score %>">
+            <input type="hidden" name="total" value="<%= total %>">
+
+            <div class="choices">
+                <% choices.forEach(choice=> { %>
+                    <label class="choice">
+                        <input type="radio" name="answer" value="<%= choice %>" required>
+                        <%= choice %>
+                    </label>
+                    <% }) %>
+            </div>
+
+            <button type="submit">Submit Answer</button>
+        </form>
+
+        <% if (result) { %>
+
+            <% if (result.isCorrect) { %>
+                <p class="correct">
+                    Correct! Great job!
+                </p>
+                <% } else { %>
+                    <p class="incorrect">
+                        Incorrect! Your answer was:
+                        <%= result.userAnswer %>
+                    </p>
+
+                    <p>
+                        Correct answer: <strong>
+                            <%= result.correctAnswer %>
+                        </strong>
+                    </p>
+
+                    <p>
+                        Definition: <%= result.definition %>
+                    </p>
+                    <% } %>
+
+                        <% } %>
+
+                            <div class="score">
+                                <p>Score: <%= score %>
+                                </p>
+                                <p>Total Questions: <%= total %>
+                                </p>
+                            </div>
+
+    </div>
+
+</body>
+
+</html>

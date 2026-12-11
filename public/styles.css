@@ -1,0 +1,78 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+h2 {
+    color: #444;
+}
+
+.definition {
+    font-size: 18px;
+    padding: 15px;
+    background-color: #eeeeee;
+    border-radius: 8px;
+}
+
+.choices {
+    margin: 20px 0;
+}
+
+.choice {
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    background-color: #f1f1f1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.choice:hover {
+    background-color: #e0e0e0;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+.correct {
+    color: green;
+    font-weight: bold;
+}
+
+.incorrect {
+    color: red;
+    font-weight: bold;
+}
+
+.score {
+    margin-top: 25px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
